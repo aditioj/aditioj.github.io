@@ -66,7 +66,15 @@ ul { padding: 0; list-style: none; }
 .num b { font: 700 clamp(40px, 4.2vw, 64px)/1 var(--serif); letter-spacing: -.02em; }
 .num span { font-size: 16px; line-height: 1.45; max-width: 26ch; }
 .n1 { grid-column: 8 / 11; } .n2 { grid-column: 11 / 13; } .n3 { grid-column: 8 / 10; } .n4 { grid-column: 10 / 13; }
-.p-shot { grid-column: 8 / 13; height: 340px; }
+.p-shot { grid-column: 8 / 13; display: grid; grid-template-columns: 38% 1fr; gap: 28px; align-items: center; padding: 28px 28px 0; overflow: hidden; }
+.p-ph { align-self: end; background: #0d0d0e; border-radius: 22px 22px 0 0; padding: 8px 8px 0; }
+.p-ph img { width: 100%; height: auto; aspect-ratio: 9 / 13; object-fit: cover; object-position: top; border-radius: 15px 15px 0 0; }
+.p-shot figcaption { padding-bottom: 28px; display: grid; gap: 8px; }
+.p-shot figcaption span { font-size: 15px; color: #b8b5ae; }
+.p-shot figcaption b { font: 700 24px/1.2 var(--serif); }
+.p-shot figcaption p { font-size: 16px; line-height: 1.55; color: #e4e2dd; }
+.p-shot figcaption a { margin-top: 6px; font-weight: 700; color: #fff; text-decoration: none; }
+.p-shot figcaption a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* skills */
 .sk { grid-column: span 4; }
@@ -174,7 +182,7 @@ dialog[open] { animation: pop .22s ease-out; }
 @media (max-width: 1000px) {
   .letter { grid-column: 1 / -1; grid-row: auto; }
   .n1, .n2, .n3, .n4 { grid-column: span 6; }
-  .p-shot { grid-column: 1 / -1; }
+  .p-shot { grid-column: 1 / -1; grid-template-columns: 34% 1fr; }
   .sk, .sk.wide { grid-column: span 6; }
   .sk.wide ul { columns: 1; }
   .w, .w.big { grid-column: span 6; }
@@ -194,6 +202,10 @@ dialog[open] { animation: pop .22s ease-out; }
   .letter { padding: 24px; }
   .n1, .n2, .n3, .n4 { grid-column: span 6; min-height: 160px; }
   .num span { font-size: 14px; }
+  .num b { font-size: 34px; }
+  .p-shot { grid-template-columns: 1fr; gap: 20px; padding: 24px 24px 0; }
+  .p-shot figcaption { order: -1; padding-bottom: 0; }
+  .p-ph { width: 64%; justify-self: center; }
   .sk, .sk.wide, .w, .w.big { grid-column: 1 / -1; }
   .sec-h { padding: 48px 16px 8px; }
   .other ul { columns: 1; }
@@ -244,7 +256,10 @@ dialog[open] { animation: pop .22s ease-out; }
     <div class="t red num n2 rise"><b>~50%</b><span>of the 2024 ERP migration data, moved by me</span></div>
     <div class="t num n3 rise"><b>4,500</b><span>material types, plus 1,278 semi-finished and finished goods</span></div>
     <div class="t white num n4 rise"><b>60</b><span>internal ISO/IEC 27001 audit findings tracked</span></div>
-    <figure class="t pic p-shot rise"><img src="assets/pf/shots/pda-lot-l.webp" width="780" height="1688" alt="Lot and stock lookup on the warehouse scanner app" loading="lazy" style="object-position:center 18%"></figure>
+    <figure class="t dark p-shot rise">
+      <div class="p-ph"><img src="assets/pf/shots/pda-dn-s.webp" width="390" height="844" alt="Delivery note screen on the warehouse scanner app" loading="lazy"></div>
+      <figcaption><span>On the warehouse floor</span><b>Scanning boxes against a delivery note</b><p>Staff pick a line, scan each box, and the app fills the quantity lot by lot. When every line is complete, they post the goods issue to the ERP.</p><a href="#work" data-open="1">See the scanner app →</a></figcaption>
+    </figure>
   </section>
 
   <!-- skills -->
@@ -429,6 +444,7 @@ function paint() {
 }
 function open(i, btn) { cur = i; shot = 0; opener = btn; paint(); dlg.showModal(); }
 cards.addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) open(+b.dataset.i, b); });
+document.querySelectorAll('[data-open]').forEach((l) => l.addEventListener('click', (e) => { e.preventDefault(); open(+l.dataset.open, l); }));
 $('dStrip').addEventListener('click', (e) => { const b = e.target.closest('[data-j]'); if (b) { shot = +b.dataset.j; paint(); } });
 $('dPrev').onclick = () => { cur = (cur - 1 + PROJECTS.length) % PROJECTS.length; shot = 0; paint(); };
 $('dNext').onclick = () => { cur = (cur + 1) % PROJECTS.length; shot = 0; paint(); };
