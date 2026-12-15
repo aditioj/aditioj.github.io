@@ -58,7 +58,10 @@ ul { padding: 0; list-style: none; }
 .sec-h p { margin-top: 10px; max-width: 62ch; color: var(--muted); }
 
 /* profile */
-.letter { grid-column: 1 / 8; grid-row: span 3; padding: 40px; }
+.letter { grid-column: 1 / 8; grid-row: span 3; padding: 40px; display: grid; grid-template-columns: minmax(180px, 32%) 1fr; gap: 36px; align-items: start; }
+.me { margin: 0; }
+.me img { display: block; width: 100%; height: auto; aspect-ratio: 420 / 640; object-fit: cover; border-radius: calc(var(--r) - 4px); }
+.me figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); }
 .letter p { max-width: 60ch; }
 .letter p + p { margin-top: 1.1em; }
 .letter .sign { margin-top: 28px; font: italic 400 22px/1.2 var(--serif); }
@@ -199,7 +202,8 @@ dialog[open] { animation: pop .22s ease-out; }
   .outline { display: block; }
   .t { padding: 22px; }
   .t.w { padding: 0; }
-  .letter { padding: 24px; }
+  .letter { padding: 24px; grid-template-columns: 1fr; gap: 24px; }
+  .me { width: 62%; }
   .n1, .n2, .n3, .n4 { grid-column: span 6; min-height: 160px; }
   .num span { font-size: 14px; }
   .num b { font-size: 34px; }
@@ -246,11 +250,14 @@ dialog[open] { animation: pop .22s ease-out; }
   <section class="board" id="about" aria-labelledby="about-h">
     <div class="sec-h rise"><h2 id="about-h">About</h2></div>
     <div class="t white letter rise">
+      <figure class="me"><img src="assets/pf/me.webp" width="420" height="640" alt="Aditio Julian"><figcaption>Aditio Julian, Bekasi</figcaption></figure>
+      <div class="lt">
       <p>When the company moved to a new ERP in 2024, I migrated close to half of the data myself: materials, BOMs, MBOMs and open transactions, taken from the Excel files each department kept on its own. I wrote a VBA program and a small web tool to clean it up, and checked every upload with the department that owned the data.</p>
       <p>Since then I've been building the apps that sit around that ERP. A web app that replaced the old Android app on our warehouse scanners. A tool for counting stock lot by lot. Delivery notes created straight from the PDFs customers send. A rebuilt payroll system.</p>
       <p>Day to day I work with purchasing, production planning, production, the warehouse, QC, delivery, finance and HR to keep the ERP in line with how each of them works.</p>
       <p>Before this I built booking web apps with Laravel and Vue, and before that I designed interfaces. Three of my old design case studies are still on this site.</p>
       <p class="sign">Aditio</p>
+      </div>
     </div>
     <div class="t dark num n1 rise"><b>190,000+</b><span>warehouse transactions a month in the data I work with</span></div>
     <div class="t red num n2 rise"><b>~50%</b><span>of the 2024 ERP migration data, moved by me</span></div>
