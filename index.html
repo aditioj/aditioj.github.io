@@ -345,7 +345,7 @@ dialog[open] { animation: pop .22s ease-out; }
   <footer class="board">
     <div class="t dark foot">
       <ul><li><a href="https://www.linkedin.com/in/aditiojulian/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.instagram.com/aditioj/" target="_blank" rel="noopener">Instagram</a></li></ul>
-      <ul><li><a href="https://stockpilot.aditioj.com" target="_blank" rel="noopener">StockPilot demo</a></li><li><a href="classic.html">Old site</a></li></ul>
+      <ul><li><a href="https://stockpilot.aditioj.com" target="_blank" rel="noopener">StockPilot demo</a></li><li><a href="https://pos.aditioj.com" target="_blank" rel="noopener">PosPilot demo</a></li><li><a href="classic.html">Old site</a></li></ul>
       <p class="big">Aditio Julian</p>
       <p class="small">© 2026 Aditio Julian · Bekasi, Indonesia</p>
     </div>
@@ -368,7 +368,7 @@ dialog[open] { animation: pop .22s ease-out; }
 
 <script>
 const S = (k) => (k.startsWith('sp-') || /^a\d-/.test(k) ? `assets/pf/${k}` : `assets/pf/shots/${k}`);
-const TALL = /^(pda-|hd-mobile|sp-pda)/;
+const TALL = /^(pda-|hd-mobile|sp-pda|pp-hp)/;
 const PROJECTS = [
   { k: 'HR · web and Android', t: 'Payroll and HR', size: 'big', tone: 'white', shots: ['pay-dash', 'pay-emp', 'pay-payroll', 'pay-formula', 'pay-memonew', 'pay-approval', 'pay-manpower'], cover: 'pay-emp',
     s: 'Rebuilt the old PHP payroll app in Laravel and Vue.',
@@ -414,10 +414,14 @@ const PROJECTS = [
     s: 'A layout PDF turned into a 3D capacity check.',
     b: ['I converted a warehouse layout PDF into DXF, using OCR to turn outlined text back into labels, and built a 3D model that compares how boxes are stacked in the spreadsheet with what each area can actually hold.'],
     stack: 'Python · runs in the browser' },
-  { k: 'Personal project · WMS', t: 'StockPilot-WMS', size: 'big', tone: 'red', shots: ['sp-dash-l', 'sp-inv-l', 'sp-wh-l', 'sp-pda-l'], cover: 'sp-dash-l', mobile: 'sp-pda-l',
+  { k: 'Personal project · WMS', t: 'StockPilot-WMS', tone: 'red', shots: ['sp-dash-l', 'sp-inv-l', 'sp-wh-l', 'sp-pda-l'], cover: 'sp-dash-l', mobile: 'sp-pda-l',
     s: 'A complete WMS prototype I built for a client pitch. You can try it.',
     b: ['Lot-level stock, goods receipt and FIFO issues, transfers between warehouses, stock counts, material requests, QR labels, reports, user rights, and a handheld view that shares the same data.'],
     stack: 'Vue 3, Vite', url: 'stockpilot.aditioj.com', link: ['https://stockpilot.aditioj.com', 'Open the demo'] },
+  { k: 'Personal project · POS', t: 'PosPilot-POS', tone: 'dark', shots: ['pp-kasir-l', 'pp-hp-l', 'pp-struk-l', 'pp-label-l', 'pp-dash-l'], cover: 'pp-kasir-l', mobile: 'pp-hp-l',
+    s: 'A point of sale for small shops, with barcode labels and stock per branch. You can try it.',
+    b: ['A cashier screen that takes a USB scanner or the phone camera, cash, QRIS and transfer payments, and 58 or 80 mm thermal receipts. Behind it: products and prices, stock in and out, stock counts by scanning the shelf, and a label generator for goods that come without a barcode.', 'Two demo branches keep their own stock, invoice numbers and receipt headers. On a phone the cart sits in a bar at the bottom of the screen.'],
+    stack: 'React 19, Vite, Tailwind', url: 'pos.aditioj.com', link: ['https://pos.aditioj.com', 'Open the demo'] },
 ];
 
 const file = (k) => (/-(l|s)$/.test(k) ? `${S(k)}.webp` : `${S(k)}-l.webp`);
