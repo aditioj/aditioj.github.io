@@ -108,9 +108,11 @@ ul { padding: 0; list-style: none; }
 .w .img.phones .ph { width: 21%; }
 .w .img.phones .ph:nth-child(2) { margin-top: 6%; }
 .w.big .lap { width: 37%; }
-.w .img.combo .lap { margin-right: 8%; }
-.w .img.combo .ph { position: absolute; right: 27%; bottom: 8%; width: 8.5%; border-radius: 12px; padding: 4px; }
-.w .img.combo .ph img { border-radius: 8px; }
+.w .img.combo .lap { width: 70%; margin-right: 14%; }
+.w .img.combo .ph { position: absolute; right: 7%; bottom: 11.5%; width: 17%; border-radius: 12px; padding: 4px; }
+.w.big .img.combo .lap { width: 37%; margin-right: 8%; }
+.w.big .img.combo .ph { right: 27%; width: 8.5%; }
+.w .img.combo .ph img { border-radius: 8px; aspect-ratio: 9 / 16; }
 .w:hover .lap { transform: translateY(-4px); } .w:hover .ph { transform: translateY(-6px); }
 .w .tx { padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .w .tx b { font: 700 21px/1.25 var(--serif); }
@@ -190,7 +192,7 @@ dialog[open] { animation: pop .22s ease-out; }
   .sk.wide ul { columns: 1; }
   .w, .w.big { grid-column: span 6; }
   .w.big .img { aspect-ratio: 16 / 10; } .w.big .lap { width: 74%; }
-  .w .img.combo .ph { right: 8%; width: 17%; }
+  .w.big .img.combo .lap { width: 70%; margin-right: 14%; } .w.big .img.combo .ph { right: 7%; width: 17%; }
   .dl { grid-template-columns: 1fr; }
 }
 @media (max-width: 680px) {
